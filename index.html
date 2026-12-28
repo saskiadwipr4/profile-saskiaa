@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portofolio Saskia Dwi Putri</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --maroon: #741b33;
+        --anggur: #43101f;
+        --mawar: #efd3d4;
+        --susu: #fdf7f6;
+        --emas: #d9ae68;
+        --teks: #69484f;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font:
+          16px/1.7 Figtree,
+          system-ui,
+          sans-serif;
+        color: var(--teks);
+        background: linear-gradient(180deg, var(--mawar), var(--susu) 720px) var(--susu) no-repeat;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Young Serif', Georgia, serif;
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--anggur);
+      }
+      h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        margin-bottom: 28px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--emas);
+        outline-offset: 3px;
+      }
+      .wadah {
+        max-width: 1060px;
+        margin: auto;
+        padding: 0 22px;
+      }
+      section {
+        padding-top: 96px;
+        scroll-margin-top: 20px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 0;
+      }
+      .merek {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: var(--anggur);
+      }
+      .menu {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .menu a {
+        padding: 6px 14px;
+        border-radius: 20px;
+      }
+      .menu a:hover {
+        background: #fff;
+        color: var(--maroon);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 56px;
+        align-items: center;
+        padding-top: 40px;
+      }
+      h1 {
+        font-size: clamp(40px, 6.4vw, 72px);
+        margin-bottom: 22px;
+      }
+      .tombol {
+        display: inline-block;
+        margin: 28px 12px 0 0;
+        padding: 12px 26px;
+        border-radius: 30px;
+        background: var(--maroon);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 6px 0 var(--anggur);
+        transition: 0.15s;
+      }
+      .tombol:hover {
+        transform: translateY(-2px);
+      }
+      .tombol:active {
+        transform: translateY(5px);
+        box-shadow: 0 1px 0 var(--anggur);
+      }
+      .tombol.muda {
+        background: #fff;
+        color: var(--maroon);
+        box-shadow: 0 6px 0 #dcb9bc;
+      }
+
+      .panggung {
+        position: relative;
+        padding-bottom: 70px;
+      }
+      .foto {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: #f6e3e3;
+        font-size: 13px;
+      }
+      .foto img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .utama {
+        aspect-ratio: 4/5;
+        max-width: 350px;
+        margin-left: auto;
+        border-radius: 220px 220px 28px 28px;
+        border: 10px solid #fff;
+        box-shadow: 0 30px 60px #741b3340;
+      }
+
+      /* Logo 3D: tumpukan database + huruf SDP */
+      .logo {
+        width: 200px;
+        height: 220px;
+        perspective: 800px;
+        flex: none;
+      }
+      .panggung .logo {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        filter: drop-shadow(0 18px 14px #43101f40);
+      }
+      .logo div {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transform: rotateX(calc(-22deg + var(--x, 0deg))) rotateY(var(--y, 0deg));
+        transition: transform 0.2s;
+      }
+      .logo i {
+        position: absolute;
+        left: 35px;
+        top: 45px;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+      }
+      .logo b {
+        position: absolute;
+        left: 0;
+        top: 14px;
+        width: 200px;
+        text-align: center;
+        font:
+          52px 'Young Serif',
+          serif;
+        animation: putar 6s ease-in-out infinite alternate;
+      }
+      @keyframes putar {
+        from {
+          transform: rotateY(-32deg);
+        }
+        to {
+          transform: rotateY(32deg);
+        }
+      }
+
+      .proyek {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+        gap: 28px;
+      }
+      .proyek article {
+        background: #fff;
+        border-radius: 26px;
+        padding: 14px 14px 24px;
+        box-shadow: 0 18px 40px #741b3318;
+      }
+      .proyek .foto {
+        aspect-ratio: 16/10;
+        border-radius: 16px;
+        margin-bottom: 18px;
+      }
+      .proyek h3,
+      .proyek p,
+      .proyek small,
+      .proyek details {
+        margin-inline: 10px;
+      }
+      .proyek small {
+        color: #94602a;
+        font-weight: 600;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--maroon);
+        font-weight: 600;
+        margin-top: 10px;
+      }
+      .keahlian {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .keahlian span {
+        padding: 12px 22px;
+        border-radius: 40px;
+        background: #fff;
+        color: var(--maroon);
+        font-weight: 600;
+        box-shadow: 0 5px 0 var(--mawar);
+      }
+
+      .waktu {
+        list-style: none;
+        border-left: 3px solid var(--mawar);
+        margin-left: 8px;
+      }
+      .waktu li {
+        position: relative;
+        padding: 0 0 30px 30px;
+      }
+      .waktu li::before {
+        content: '';
+        position: absolute;
+        left: -11px;
+        top: 5px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: var(--maroon);
+        border: 4px solid var(--susu);
+      }
+      .waktu small {
+        font-weight: 600;
+        color: #94602a;
+      }
+      .waktu h3 {
+        font-size: 20px;
+      }
+
+      .ajakan {
+        margin-top: 80px;
+        padding: 56px 22px;
+        text-align: center;
+        border-radius: 200px 200px 28px 28px;
+        background: linear-gradient(160deg, #8a2540, var(--anggur));
+        color: var(--mawar);
+      }
+      .ajakan h2 {
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .ajakan .tombol {
+        background: var(--emas);
+        color: var(--anggur);
+        box-shadow: 0 6px 0 #9c7536;
+      }
+      footer {
+        text-align: center;
+        padding: 28px;
+        font-size: 14px;
+      }
+      @media (max-width: 780px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .utama {
+          margin: auto;
+          max-width: 300px;
+        }
+        .panggung .logo {
+          scale: 0.8;
+          transform-origin: left bottom;
+        }
+        .ajakan {
+          border-radius: 90px 90px 24px 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .logo b {
+          animation: none;
+        }
+        .tombol,
+        .logo div {
+          transition: none;
+        }
+      }
+
+      /* Gaya aesthetic: kaca, jendela, dock */
+      body::before,
+      body::after {
+        content: '';
+        position: fixed;
+        z-index: -1;
+        width: 46vmax;
+        height: 46vmax;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.55;
+      }
+      body {
+        background: var(--susu);
+      }
+      body::before {
+        background: #eab7c0;
+        top: -14vmax;
+        left: -14vmax;
+      }
+      body::after {
+        background: #f3dcb4;
+        bottom: -18vmax;
+        right: -14vmax;
+      }
+      .menu {
+        position: fixed;
+        z-index: 20;
+        left: 50%;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        translate: -50% 0;
+        flex-wrap: nowrap;
+        padding: 8px;
+        border-radius: 40px;
+        background: #fffb;
+        backdrop-filter: blur(14px);
+        border: 1px solid #fff;
+        box-shadow: 0 14px 40px #43101f30;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .menu a:hover {
+        background: var(--maroon);
+        color: #fff;
+      }
+      footer {
+        padding-bottom: 100px;
+      }
+      .jendela,
+      .proyek article {
+        background: #fff9;
+        backdrop-filter: blur(14px);
+        border: 1px solid #fff;
+        border-radius: 24px;
+        box-shadow: 0 22px 50px #741b331f;
+      }
+      .proyek article::before,
+      .jendela::before {
+        content: '';
+        display: block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--maroon);
+        box-shadow:
+          20px 0 var(--emas),
+          40px 0 #e8b9c1;
+        margin: 4px 6px 14px;
+      }
+      .proyek article {
+        transition: translate 0.25s;
+      }
+      .proyek article:hover {
+        translate: 0 -8px;
+      }
+      .jendela {
+        padding: 14px 24px 28px;
+      }
+      .keahlian span {
+        border: 1px solid var(--mawar);
+        transition: 0.2s;
+      }
+      .keahlian span:hover {
+        background: var(--maroon);
+        color: #fff;
+        rotate: -3deg;
+      }
+      .stiker {
+        position: absolute;
+        z-index: 2;
+        padding: 10px 18px;
+        border-radius: 18px;
+        background: #fffc;
+        backdrop-filter: blur(10px);
+        color: var(--maroon);
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 12px 28px #43101f26;
+        animation: apung 5s ease-in-out infinite alternate;
+      }
+      .s1 {
+        top: 28%;
+        left: -6px;
+      }
+      .s2 {
+        right: -6px;
+        bottom: 44px;
+        animation-delay: -2.5s;
+      }
+      @keyframes apung {
+        to {
+          translate: 0 -12px;
+        }
+      }
+      @media (max-width: 420px) {
+        .menu {
+          font-size: 12px;
+        }
+        .menu a {
+          padding: 6px 9px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stiker {
+          animation: none;
+        }
+        .proyek article,
+        .keahlian span {
+          transition: none;
+        }
+      }
+      .lencana {
+        width: 52px;
+        height: 55px;
+        flex: none;
+        filter: drop-shadow(0 6px 8px #43101f40);
+        transition:
+          rotate 0.5s,
+          scale 0.3s;
+      }
+      .merek {
+        font:
+          19px 'Young Serif',
+          Georgia,
+          serif;
+        gap: 12px;
+      }
+      .merek:hover .lencana {
+        rotate: 8deg;
+        scale: 1.08;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lencana {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wadah">
+      <nav>
+        <span class="merek">
+          <svg class="lencana" viewBox="0 0 64 68" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c2516d" />
+                <stop offset=".55" stop-color="#741b33" />
+                <stop offset="1" stop-color="#43101f" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="36" r="30" fill="#9c7536" />
+            <circle cx="32" cy="32" r="30" fill="#e8c583" />
+            <circle cx="32" cy="32" r="26" fill="url(#lg)" />
+            <path d="M12 26C16 12 34 7 46 14C34 14 20 18 12 26Z" fill="#fff" opacity=".25" />
+            <text
+              x="32"
+              y="38.5"
+              text-anchor="middle"
+              font-family="'Young Serif',Georgia,serif"
+              font-size="18"
+              fill="#fff"
+            >
+              SDP
+            </text>
+          </svg>
+          Saskia Dwi Putri
+        </span>
+        <div class="menu">
+          <a href="#proyek">Proyek</a>
+          <a href="#keahlian">Keahlian</a>
+          <a href="#pendidikan">Pendidikan</a>
+          <a href="#kontak">Kontak</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <div>
+          <h1>Halo, saya Saskia Dwi Putri</h1>
+          <p>
+            Saya lahir di Medan pada 20 Maret 2006 dan saat ini menempuh pendidikan Sistem Informasi
+            di Universitas Muhammadiyah Sumatera Utara. Saya berminat pada manajemen database dan
+            pengembangan web. Dengan data yang terorganisir dan aplikasi web yang andal, proses
+            kerja dapat berjalan lebih lancar dan keputusan dapat dibuat lebih akurat.
+          </p>
+          <a class="tombol" href="#proyek">Lihat karya</a>
+          <a class="tombol muda" href="#kontak">Hubungi saya</a>
+        </div>
+        <div class="panggung">
+          <span class="stiker s1">Database</span>
+          <span class="stiker s2">Pengembangan web</span>
+          <div class="foto utama">
+            <span>foto_porto.jpeg</span>
+            <img src="foto_porto.jpeg" alt="Foto Saskia" onerror="this.remove()" />
+          </div>
+          <span class="logo" role="img" aria-label="Logo 3D SDP"><div></div></span>
+        </div>
+      </header>
+
+      <section id="proyek">
+        <h2>Proyek pilihan</h2>
+        <div class="proyek">
+          <article>
+            <div class="foto">
+              <span>toko_online.jpeg</span>
+              <img src="toko_online.jpeg" alt="Website Toko Online" onerror="this.remove()" />
+            </div>
+            <small>HTML, CSS</small>
+            <h3>Website Toko Online</h3>
+            <p>Katalog produk dengan keranjang belanja sederhana.</p>
+            <details>
+              <summary>Lihat detail</summary>
+              <p>Menampilkan daftar produk, harga, dan total belanja.</p>
+            </details>
+          </article>
+          <article>
+            <div class="foto">
+              <span>penjualan_motor.jpeg</span>
+              <img
+                src="penjualan_motor.jpeg"
+                alt="Penjualan Sparepart Motor"
+                onerror="this.remove()"
+              />
+            </div>
+            <small>PHP, MySQL</small>
+            <h3>Penjualan Sparepart Motor</h3>
+            <p>Katalog sparepart dan pencatatan penjualan bengkel.</p>
+            <details>
+              <summary>Lihat detail</summary>
+              <p>Fitur: data barang, stok, dan transaksi.</p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section id="keahlian">
+        <div class="jendela">
+          <h2>Keahlian</h2>
+          <div class="keahlian">
+            <span>HTML5 &amp; CSS</span>
+            <span>JavaScript</span>
+            <span>PHP &amp; MySQL</span>
+            <span>Python</span>
+            <span>Git &amp; GitHub</span>
+            <span>Microsoft Office</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="pendidikan">
+        <h2>Riwayat pendidikan</h2>
+        <ol class="waktu">
+          <li>
+            <small>2024 - sekarang</small>
+            <h3>Universitas Muhammadiyah Sumatera Utara</h3>
+            <p>Jurusan Sistem Informasi</p>
+          </li>
+          <li>
+            <small>2021 - 2024</small>
+            <h3>SMK Swasta Bintang Langkat</h3>
+            <p>Jurusan Teknologi Jaringan dan Komputer</p>
+          </li>
+          <li>
+            <small>2018 - 2021</small>
+            <h3>SMP Negeri 1 Darul Makmur</h3>
+            <p>Sekolah Menengah Pertama</p>
+          </li>
+          <li>
+            <small>2012 - 2018</small>
+            <h3>SD Negeri 1 Pulo Teungoh</h3>
+            <p>Sekolah Dasar</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="kontak">
+        <div class="ajakan">
+          <h2>Mari berkolaborasi</h2>
+          <p>Silakan hubungi saya lewat email atau WhatsApp.</p>
+          <a class="tombol" href="mailto:saskiadwiptr35@gmail.com">Kirim email</a>
+          <a class="tombol" href="https://wa.me/6281262909461">WhatsApp</a>
+        </div>
+      </section>
+      <footer>&copy; 2026 Saskia Dwi Putri</footer>
+    </div>
+
+    <script>
+      // Menyusun logo 3D dari lapisan lingkaran (3 keping database)
+      document.querySelectorAll('.logo').forEach((logo) => {
+        const isi = logo.querySelector('div div') || logo.querySelector('div');
+        let html = '';
+        [-10, 26, 62].forEach((dasar) => {
+          for (let k = 0; k <= 24; k++) {
+            const atas = k === 0,
+              tepi = atas || k === 24;
+            const warna = atas
+              ? 'radial-gradient(circle,#a83a56,#741b33);border:5px solid #d9ae68'
+              : tepi
+                ? '#d9ae68'
+                : '#5c1428';
+            html += `<i style="background:${warna};transform:translateY(${dasar + k}px) rotateX(90deg)"></i>`;
+          }
+        });
+        // huruf SDP tebal: beberapa lapisan bertumpuk
+        for (let z = -8; z <= 0; z++) {
+          html += `<b style="color:${z ? '#b98a45' : '#741b33'};translate:0 0 ${z}px">SDP</b>`;
+        }
+        isi.innerHTML = html;
+      });
+      // Logo besar mengikuti gerakan kursor
+      const besar = document.querySelector('.panggung .logo div');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        addEventListener('pointermove', (e) => {
+          besar.style.setProperty('--y', (e.clientX / innerWidth - 0.5) * 50 + 'deg');
+          besar.style.setProperty('--x', (0.5 - e.clientY / innerHeight) * 20 + 'deg');
+        });
+      }
+    </script>
+  </body>
+</html>
